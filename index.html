@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b16" />
+  <title>NEON CLASH — Legends of the Rift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="arena" aria-label="3D anime fighting arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Clash home"><span class="brand-mark">N</span><span>NEON<span class="brand-accent">CLASH</span><small>LEGENDS OF THE RIFT</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> SEASON 04 <i></i> RIFT TOURNAMENT</div>
+      <button class="icon-btn sound-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <section class="fight-hud" id="fightHud" aria-label="Fight status">
+      <div class="fighter-hud left-hud"><div class="name-row"><span id="playerName">KAIRO</span><span class="round-label">P1 · AWAKENED</span></div><div class="health-track"><div class="health-fill player-health" id="playerHealth"></div><span class="health-glint"></span></div><div class="meter-track"><div class="meter-fill" id="playerMeter"></div></div></div>
+      <div class="timer-wrap"><span class="round-no">RIFT ARENA · 01</span><strong id="timer">99</strong><span class="round-sub">BEST OF THREE</span></div>
+      <div class="fighter-hud right-hud"><div class="name-row"><span id="enemyName">VEX</span><span class="round-label">CPU · RIFTBORN</span></div><div class="health-track"><div class="health-fill enemy-health" id="enemyHealth"></div><span class="health-glint"></span></div><div class="meter-track"><div class="meter-fill enemy-meter" id="enemyMeter"></div></div></div>
+    </section>
+
+    <div class="fight-callout" id="fightCallout">READY?</div>
+    <div class="combo-toast" id="comboToast"></div>
+
+    <section class="menu-layer" id="menuLayer">
+      <div class="menu-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE RIFT IS OPEN <span class="eyebrow-line"></span></div>
+        <h1>LEGENDS<br><span>NEVER</span> FALL.</h1>
+        <p>Choose your fighter. Rewrite the arena.</p>
+        <div class="selected-fighter" id="selectedPreview"><div class="portrait" id="selectedPortrait">✦</div><div><small>YOUR LEGEND</small><strong id="selectedName">KAIRO</strong><span id="selectedTitle">THE SUNFORGED</span></div><span class="select-arrow">↗</span></div>
+        <div class="menu-actions"><button class="primary-btn" id="fightBtn">ENTER THE RIFT <span>→</span></button><button class="secondary-btn" id="rosterBtn">FIGHTER SELECT <b>36</b></button></div>
+        <div class="menu-foot"><span>✦ 36 ORIGINAL FIGHTERS</span><span>◈ 3D ARENA COMBAT</span></div>
+      </div>
+      <div class="menu-side-note"><span>01</span> A NEW WORLD<br>OF FIGHTING</div>
+    </section>
+
+    <section class="roster-layer hidden" id="rosterLayer">
+      <div class="roster-panel">
+        <div class="roster-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PICK YOUR LEGEND</div><h2>FIGHTER SELECT <span id="rosterCount">01 / 36</span></h2></div><button class="close-btn" id="closeRoster" aria-label="Close roster">×</button></div>
+        <div class="roster-filter" id="rosterFilter"><button class="filter active" data-filter="all">ALL <span>36</span></button><button class="filter" data-filter="striker">STRIKERS</button><button class="filter" data-filter="arcane">ARCANE</button><button class="filter" data-filter="guardian">GUARDIANS</button></div>
+        <div class="roster-grid" id="rosterGrid"></div>
+        <div class="roster-bottom"><span>SELECT A FIGHTER TO VIEW THEIR RIFT STYLE</span><button class="primary-btn compact" id="rosterFightBtn">LOCK IN <span>→</span></button></div>
+      </div>
+    </section>
+
+    <div class="controls-hint" id="controlsHint"><span>MOVE</span> A / D <i></i><span>GUARD</span> S <i></i><span>STRIKE</span> J <i></i><span>RIFT</span> K</div>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="touch-cluster movement"><button data-action="left" aria-label="Move left">‹</button><button data-action="right" aria-label="Move right">›</button></div>
+      <div class="touch-cluster combat"><button class="guard-touch" data-action="guard"><span>◈</span>GUARD</button><button class="strike-touch" data-action="strike"><span>✦</span>STRIKE</button><button class="special-touch" data-action="special"><span>ϟ</span>RIFT</button></div>
+    </div>
+    <div class="bottom-left"><span class="arena-chip"><i></i> CELESTIAL DOJO</span><span class="build-tag">NEON CLASH <b>v1.0</b></span></div>
+    <button class="pause-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    <section class="result-layer hidden" id="resultLayer"><div class="result-card"><div class="eyebrow">THE RIFT REMEMBERS</div><h2 id="resultTitle">VICTORY</h2><p id="resultCopy">Your legend grows stronger.</p><button class="primary-btn" id="rematchBtn">FIGHT AGAIN <span>↻</span></button><button class="text-btn" id="changeFighterBtn">CHANGE FIGHTER</button></div></section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
